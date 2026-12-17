@@ -250,3 +250,13 @@
 .cprev-tag{position:absolute;left:18px;top:-15px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--navy-1);color:#fff;font-size:15px;font-weight:800}
 .cprev-tag svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4}
 @media print{.cprev{display:none}}
+
+/* overlap fixes: screen 9 left column ends above the done message; ID-card ticks never sit on the label */
+.nt-ph{height:138px}
+.ntiles{gap:6px}
+.ntile{min-height:46px;padding:4px 12px}
+.idc .ik{margin-right:56px}
+/* the done message never sits on content: rows end at least 6px above the lane */
+.dk{height:400px}
+.dc-m{min-height:100px}
+.dc{gap:6px}.dc-q,.dc-m{padding:10px 16px}
