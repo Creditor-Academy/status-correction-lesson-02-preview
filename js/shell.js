@@ -29,11 +29,35 @@
 
   /* fill the frame at any aspect ratio: the stage keeps a 1280x720 design core; a taller frame grows its height (--H), a wider frame grows its width (--W)
      and the content is centred in the extra width (--y), so there are never letterbox or pillarbox bands */
-  function fit(){var w=innerWidth,h=innerHeight,s,W=1280,H=720,st=document.documentElement.style;
-    if(w/h<1280/720){s=w/1280;H=Math.round(h/s);}else{s=h/720;W=Math.round(w/s);}
-    st.setProperty("--s",s);st.setProperty("--W",W+"px");st.setProperty("--H",H+"px");st.setProperty("--x",(H-720)+"px");st.setProperty("--y",(W-1280)+"px");
-    st.setProperty("--safe-r",Math.round(120/s)+"px");st.setProperty("--safe-b",Math.round(112/s)+"px");}
-  addEventListener("resize",fit);fit();
+  /* phones: landscape uses the same design but the header and footer are drawn at real tap size (44px+ controls) and only the 568px content
+     area is scaled; portrait cannot hold the design, so it shows a "rotate your phone" prompt and pauses the narration until landscape. */
+  function isPhone(){return !!(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&Math.min(innerWidth,innerHeight)<=520);}
+  function fit(){var w=innerWidth,h=innerHeight,s,W=1280,H=720,st=document.documentElement.style,de=document.documentElement,ph=isPhone(),rot=ph&&h>w*0.95;
+    de.classList.toggle("phone",ph);de.classList.toggle("rot",rot);
+    if(ph&&!rot){var HR=52,FR=58;s=(h-HR-FR)/568;W=Math.round(w/s);H=Math.round(h/s);
+      var sg=document.querySelector(".stage");if(sg){sg.style.setProperty("--header-h",Math.round(HR/s)+"px");sg.style.setProperty("--footer-h",Math.round(FR/s)+"px");}
+      var zh=HR/s/64,zf=FR/s/88;st.setProperty("--zh",zh);st.setProperty("--zf",zf);
+      st.setProperty("--tap-h",(46/s/zh).toFixed(1)+"px");st.setProperty("--tap-f",(46/s/zf).toFixed(1)+"px");
+      st.setProperty("--s",s);st.setProperty("--W",W+"px");st.setProperty("--H",H+"px");st.setProperty("--x","0px");st.setProperty("--y",(W-1280)+"px");
+      st.setProperty("--safe-r",Math.round(24/s)+"px");st.setProperty("--safe-b","0px");}
+    else{if(rot){s=w/1280;}else if(w/h<1280/720){s=w/1280;H=Math.round(h/s);}else{s=h/720;W=Math.round(w/s);}
+      ["--zh","--zf","--tap-h","--tap-f"].forEach(function(k){st.removeProperty(k);});var sg2=document.querySelector(".stage");if(sg2){sg2.style.removeProperty("--header-h");sg2.style.removeProperty("--footer-h");}
+      st.setProperty("--s",s);st.setProperty("--W",W+"px");st.setProperty("--H",H+"px");st.setProperty("--x",(H-720)+"px");st.setProperty("--y",(W-1280)+"px");
+      st.setProperty("--safe-r",Math.round(120/s)+"px");st.setProperty("--safe-b",Math.round(112/s)+"px");}
+    rotGuard(rot);}
+  function rotGuard(rot){var stg=document.querySelector(".stage"),o=document.getElementById("rotate");
+    if(!o&&rot){o=document.createElement("div");o.id="rotate";o.className="rotate";o.setAttribute("role","alert");
+      o.innerHTML='<div class="rotate__box"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true" focusable="false"><rect x="22" y="6" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 46c6 8 14 12 22 12 10 0 18-6 22-14M56 44l1 10-9-3" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Rotate your phone</h1><p>This lesson is designed for landscape. Turn your phone sideways to continue; your place is saved.</p></div>';
+      document.body.appendChild(o);}
+    if(o)o.hidden=!rot;
+    if(stg){if(rot){stg.setAttribute("inert","");stg.setAttribute("aria-hidden","true");}else{stg.removeAttribute("inert");stg.removeAttribute("aria-hidden");}}
+    var P=window.CA&&CA.player;
+    if(P){if(rot&&P.playing){P.pause();CA._rotPaused=1;}else if(!rot&&CA._rotPaused){CA._rotPaused=0;P.resume();}}}
+  addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,120);});fit();
+  addEventListener("load",function(){setTimeout(function(){fit();},400);});
+  /* mobile browsers block autoplay: the first tap anywhere starts the narration */
+  ["pointerup","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,function(e){var P=window.CA&&CA.player,b=document.getElementById("b-play");
+    if(!P||!P.blocked||!P.playing||document.documentElement.classList.contains("rot"))return;if(b&&b.contains(e.target))return;b&&b.click();},true);});
 
   /* ---------- build header + footer ---------- */
   var doneMem=[];CA.doneList=function(){return doneMem.slice();};

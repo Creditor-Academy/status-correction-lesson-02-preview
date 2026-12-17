@@ -260,3 +260,26 @@
 .dk{height:400px}
 .dc-m{min-height:100px}
 .dc{gap:6px}.dc-q,.dc-m{padding:10px 16px}
+
+/* ---------- phones ---------- */
+html.phone,html.phone body{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html.phone .b-hdr>*:not(.b-segs){zoom:var(--zh,1)}
+html.phone .b-ftr>*{zoom:var(--zf,1)}
+html.phone .b-hdr .btn,html.phone .b-menu{min-height:var(--tap-h);height:var(--tap-h);min-width:var(--tap-h)}
+html.phone .b-ftr .btn,html.phone .b-ftr .b-play,html.phone #b-play,html.phone #b-mute{min-height:var(--tap-f);height:var(--tap-f);min-width:var(--tap-f)}
+html.phone .b-ftr .btn{padding:0 calc(var(--tap-f)*.28)}
+html.phone .b .seek{height:var(--tap-f);min-height:var(--tap-f);margin:0}
+html.phone .b-brand small{display:none}
+html.phone .b-hdr{gap:10px;padding:0 20px}
+html.phone .b-ftr{gap:12px;padding-left:20px}
+html.phone .b-segs{bottom:0}
+.rotate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#0f1f3d,#0a1628);color:#fff;text-align:center;font-family:var(--f-sans,system-ui)}
+.rotate[hidden]{display:none}
+.rotate__box{max-width:320px}
+.rotate h1{margin:14px 0 8px;font:700 28px/1.2 var(--f-serif,Georgia,serif)}
+.rotate p{margin:0;font-size:18px;line-height:1.45;font-weight:600;color:#e2e8f0}
+@media (prefers-reduced-motion:no-preference){.rotate svg{animation:rotnudge 2.2s ease-in-out infinite}@keyframes rotnudge{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}}
+html.phone .b-brand b{font-size:19px}
+html.phone .b-brand img{height:38px}
+html.phone .b-hdr{gap:6px}
+@media (max-width:800px){html.phone .b-brand b{font-size:16px}html.phone .b-brand img{height:30px}html.phone .b-brand{gap:8px}html.phone .b-hdr{padding:0 12px}}
