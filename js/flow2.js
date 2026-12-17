@@ -1,0 +1,3 @@
+/* Lesson 2: 13-screen flow (menu titles + navigation). */
+window.CA_SCREENS=["Welcome","Lesson 1 recall","What the Declaration is","Anatomy of the Declaration","Key phrases decoded","Watch it drafted","Practice: you draft it","Practice: spot the errors","At the notary","Record and give notice","Scenario: Marcus finishes","Final quiz","Summary and certificate"];
+window.CA_PAGES={1:"welcome-brand.html",2:"screen-02-recall.html",3:"screen-03-is-isnt.html",4:"screen-04-anatomy.html",5:"screen-05-phrases.html",6:"screen-06-draft-demo.html",7:"screen-07-you-draft.html",8:"screen-08-proofread.html",9:"screen-09-notary.html",10:"screen-10-record.html",11:"screen-11-scenario.html",12:"screen-12-quiz.html",13:"screen-13-certificate.html"};

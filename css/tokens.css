@@ -1,0 +1,18 @@
+/* Design tokens: re-skin the whole player by editing this file only. */
+@font-face{font-family:"CA Sans";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"CA Serif";src:url(../fonts/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --navy:#0F1E36; --navy-2:#24385C; --gold:#FFA928; --gold-soft:#FFE7C2; --gold-deep:#8A5300;
+  --cream:#FEF9F3; --cream-2:#F7EEE2; --white:#FFFFFF; --line:#E9DFD1;
+  --ink:#0F1E36; --muted:#4B5567; --disabled-bg:#ECE6DD; --disabled-ink:#5F6675;
+  --ok:#1D7A46; --ok-soft:#E3F4EA; --bad:#B42318; --bad-soft:#FDECEA;
+  --caption-bg:rgba(15,30,54,.88); --focus:#0F1E36; --focus-halo:#FFA928;
+  --shadow:0 10px 30px rgba(0,0,0,.10); --shadow-sm:0 4px 14px rgba(0,0,0,.08);
+  --r-lg:28px; --r-md:18px; --r-sm:12px; --pill:999px;
+  --f-serif:"CA Serif",Georgia,serif; --f-sans:"CA Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* type scale on the 1280x720 stage (half size in a 650x430 frame) */
+  --t-display:56px; --t-h1:44px; --t-h2:34px; --t-body:30px; --t-ui:22px; --t-label:20px; --t-caption:26px;
+  /* layout */
+  --header-h:80px; --footer-h:84px; --gutter:32px; --safe-r:184px;--safe-b:112px; /* Athena "Ask AI" safe zone at bottom-right */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
